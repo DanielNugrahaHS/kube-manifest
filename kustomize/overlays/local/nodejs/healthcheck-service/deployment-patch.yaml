@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  labels:
+    app: app
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: app
+    spec:
+      containers:
+      - name: app
+        image: dnhs/nodejs-healthcheck:latest
+        ports:
+        - name: http-api
+          containerPort: 8111
+        livenessProbe:
+          httpGet:
+            path: /healthcheck
+            port: http-api
+          initialDelaySeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: http-api
