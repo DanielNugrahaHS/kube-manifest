@@ -7,5 +7,5 @@ labels:
 
 resources:
 - deployment.yaml
-- namespace.yaml
+# - namespace.yaml
 - svc.yaml
