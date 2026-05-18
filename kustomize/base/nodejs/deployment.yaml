@@ -5,6 +5,12 @@ metadata:
   labels:
     app: app
 spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
   revisionHistoryLimit: 2
   selector:
     matchLabels:
